@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const route = useRoute()
+const { global } = useAppConfig()
 
 // Ensure slug is always a string
 const slug = Array.isArray(route.params.slug) ? route.params.slug[0] : route.params.slug
@@ -14,23 +15,10 @@ if (!works.value) {
   throw createError({ statusCode: 404 })
 }
 
-// Get images for current works - check for jpg, gif, png
-const projectImages = computed(() => {
-  if (!works.value) return []
-
-  const base = `/works/${works.value.slug}`
-  // Load images 01-05 with different extensions
-  const images = []
-  for (let i = 1; i <= 5; i++) {
-    const num = String(i).padStart(2, '0')
-    // Try different extensions
-    images.push(`${base}/${num}.jpg`)
-  }
-  return images
-})
+const { data: projectImages } = await useFetch(`/api/works-images/${slug}`)
 
 useSeoMeta({
-  title: works.value.title,
+  title: `${works.value.title} – ${global.artistName}`,
   description: works.value.subtitle || works.value.description
 })
 </script>
@@ -44,14 +32,12 @@ useSeoMeta({
 
     <!-- Middle Column: Image gallery -->
     <template #gallery>
-      <div class="p-6 space-y-4">
-        <NuxtImg
+      <div class="py-16 space-y-6">
+        <FadeImage
           v-for="(img, idx) in projectImages"
           :key="idx"
           :src="img"
           :alt="`${works?.title} image ${idx + 1}`"
-          class="w-full rounded-lg"
-          loading="lazy"
         />
       </div>
     </template>
@@ -60,12 +46,9 @@ useSeoMeta({
     <template #content>
       <div
         v-if="works"
-        class="p-6"
+        class="px-6 py-16"
       >
-        <div class="sticky top-0 bg-white pb-4 border-b border-gray-200 mb-6">
-          <div class="text-xs text-gray-500 mb-1">
-            {{ works.date }}
-          </div>
+        <div class="top-0 bg-white pb-4 border-gray-200 mb-6">
           <h1 class="text-2xl font-bold mb-2">
             {{ works.title }}
           </h1>
@@ -114,7 +97,7 @@ useSeoMeta({
         </div>
 
         <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2">
-          <NuxtImg
+          <FadeImage
             v-for="(img, idx) in projectImages"
             :key="idx"
             :src="img"

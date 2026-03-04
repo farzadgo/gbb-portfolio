@@ -1,4 +1,7 @@
 <script setup lang="ts">
+const { global } = useAppConfig()
+
+//  page is related to the content collection (about.md <and> content.config.ts)
 const { data: page } = await useAsyncData('about', () => {
   return queryCollection('about').first()
 })
@@ -11,46 +14,67 @@ if (!page.value) {
   })
 }
 
-const { global } = useAppConfig()
+console.log(page.value)
 
 useSeoMeta({
-  title: page.value?.seo?.title || page.value?.title,
-  ogTitle: page.value?.seo?.title || page.value?.title,
-  description: page.value?.seo?.description || page.value?.description,
-  ogDescription: page.value?.seo?.description || page.value?.description
+  title: `About – ${global.artistName}`,
+  ogTitle: `About – ${global.artistName}`,
+  description: global.artistShortBio,
+  ogDescription: global.artistShortBio
 })
 </script>
 
 <template>
   <div
     v-if="page"
-    class="py-16"
+    class="py-16 px-8"
   >
     <div class="flex flex-col md:flex-row items-center gap-8 mb-12">
-      <div class="relative">
-        <NuxtImg
-          v-if="global.picture?.light"
-          :src="global.picture.light"
-          :alt="global.picture.alt || 'Profile picture'"
-          class="w-36 h-36 rounded-lg ring-4 ring-gray-200 ring-offset-4 ring-offset-white object-cover transform rotate-3"
-        />
-      </div>
       <div class="flex-1 text-center md:text-left">
-        <h1 class="text-4xl font-bold mb-3">
-          {{ page.title }}
+        <h1 class="text-4xl font-bold mb-2">
+          {{ global.artistName }}
         </h1>
-        <p
-          v-if="page.description"
-          class="text-xl text-gray-600"
-        >
-          {{ page.description }}
-        </p>
       </div>
     </div>
 
-    <!-- Content -->
-    <div class="prose max-w-none mb-12">
+    <div class="prose max-w-none mb-12 text-xl">
       <ContentRenderer :value="page" />
+    </div>
+
+    <div>
+      <h2 class="text-2xl font-bold mb-4">
+        Contact
+      </h2>
+      <p class="text-lg">
+        For inquiries, collaborations, or just to say hello, feel free to reach out via email at
+        <a
+          href="mailto:{{ global.artistEmail }}"
+          class="text-blue-600 hover:underline"
+        >
+          {{ global.email }}
+        </a>
+        or check out
+      </p>
+      <ul class="list-disc list-inside mt-4">
+        <li v-if="global.instagram">
+          <a
+            :href="`https://instagram.com/${global.instagram}`"
+            target="_blank" rel="noopener noreferrer"
+            class="text-blue-600 hover:underline"
+          >
+            Instagram
+          </a>
+        </li>
+        <li v-if="global.soundcloud">
+          <a
+            :href="`https://soundcloud.com/${global.soundcloud}`"
+            target="_blank" rel="noopener noreferrer"
+            class="text-blue-600 hover:underline"
+          >
+            SoundCloud
+          </a>
+        </li>
+      </ul>
     </div>
   </div>
 </template>

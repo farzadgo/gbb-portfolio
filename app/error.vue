@@ -28,10 +28,10 @@ useSeoMeta({
     <main class="max-w-7xl mx-auto px-4">
       <div class="py-32 text-center">
         <h1 class="text-6xl font-bold mb-4">
-          {{ error.statusCode }}
+          {{ error.status }}
         </h1>
         <p class="text-xl text-gray-600 mb-8">
-          {{ error.statusMessage }}
+          {{ error.message }}
         </p>
         <NuxtLink
           to="/"
@@ -42,6 +42,5 @@ useSeoMeta({
       </div>
     </main>
 
-    <AppFooter />
   </div>
 </template>

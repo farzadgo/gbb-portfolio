@@ -14,7 +14,7 @@ const { data: works } = await useAsyncData('all-works', () =>
       v-for="work in works"
       :key="work.slug"
       :to="`/works/${work.slug}`"
-      class="group block overflow-hidden border border-gray-200 hover:border-gray-400 transition-colors"
+      class="group block overflow-hidden"
     >
       <div class="aspect-video bg-gray-100 overflow-hidden">
         <!-- class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" -->
@@ -25,13 +25,13 @@ const { data: works } = await useAsyncData('all-works', () =>
           class="w-full h-full object-cover"
         />
       </div>
-      <div class="p-6">
-        <div class="text-sm text-gray-500 mb-1">
-          {{ work.date }}
-        </div>
+      <div class="p-6 float-end">
         <h3 class="text-xl font-semibold mb-2">
           {{ work.title }}
         </h3>
+        <div class="text-sm text-gray-500 mb-1">
+          {{ work.date }}
+        </div>
         <p
           v-if="work.subtitle"
           class="text-gray-600"

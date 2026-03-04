@@ -14,6 +14,7 @@ defineProps<{
 </script>
 
 <template>
+  <!-- add gradient background from transparent to half-transparent white -->
   <div class="fixed top-2 z-10">
     <nav class="px-5 py-2 w-full">
       <ul class="flex items-center gap-1">

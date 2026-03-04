@@ -14,7 +14,7 @@ useHead({
 })
 
 useSeoMeta({
-  titleTemplate: 'Gabriela Valdespino | %s',
+  // titleTemplate: 'Gabriela Valdespino | %s',
   ogImage: '/og-image.png',
   twitterCard: 'summary_large_image'
 })

@@ -4,16 +4,7 @@ export default defineContentConfig({
   collections: {
     about: defineCollection({
       type: 'page',
-      source: 'about.md',
-      schema: z.object({
-        title: z.string(),
-        description: z.string().optional(),
-        image: z.string().optional(),
-        seo: z.object({
-          title: z.string().optional(),
-          description: z.string().optional()
-        }).optional()
-      })
+      source: 'about.md'
     }),
     works: defineCollection({
       type: 'page',

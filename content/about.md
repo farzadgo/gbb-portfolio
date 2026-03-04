@@ -1,21 +1,29 @@
----
+<!-- ---
 title: Gabriela Valdespino
 description: Learn more about my work and approach
 image: https://images.unsplash.com/photo-1701615004837-40d8573b6652?w=400
 seo:
-  title: Gabriela Valdespino | About
+  title: -- About
   description: Learn more about my creative practice
----
+--- -->
 
-Welcome! This is your about page. You can customize this content by editing the markdown file at `content/about.md`.
+Gabriela Valdespino (*1993, Caracas) engages with questions of collectivity and
+togetherness. Grounded in shared theoretical and practical frameworks, her works
+investigates memories, myths, and social dynamics with a performative interest,
+creating spaces for listening that invite embodied engagement and critical inquiry.
 
-## Artistic Practice
+Working across disciplines such as sound, stage design, moving image, text, and
+performance, her recent projects investigate social phenomena mediated by music and
+its associated spatial reproductions. These unfold in sculptures, experimental narrative
+formats, live improvisations, sound collages, mixes, and graphic scores, presented as
+installations and audiovisual performances.
 
-Excessively deep error: TypeScript was trying to infer the complex return type from queryCollection, which created circular/deep type definitions. The type assertion tells TypeScript "use this simpler type instead."
-
-Missing subtitle error: The inferred type from the content collection wasn't properly including the subtitle field. Our explicit type now includes it as optional.
-
-Index signature [key: string]: any: Allows the content collection to include additional properties (like _id, _path, etc.) without causing type errors. 
+Gabriela is actively involved in the independent art and cultural scene, supporting
+self-organized spaces and co-initiating projects such as SUDORAع, a collective that
+explores collaborative practices around sonic expressions. Her works, commissions,
+and collaborations have been presented in various art spaces, theaters, and publications,
+including Schwankhalle, HongKongCommunityRadio, The KwaZulu-Natal Society of the
+Arts, Künstler:innenhaus Bremen, among others.
 
 <!-- ---
 title: The Case for Slow Design in a Fast-Paced Digital World
@@ -41,20 +49,3 @@ seo:
   title: About
   description: each page can have its own SEO data
 --- -->
-
-<!-- about: defineCollection({
-      type: 'page',
-      source: 'about.md',
-      schema: z.object({
-        title: z.string(),
-        description: z.string().optional(),
-        images: z.array(z.object({
-          src: z.string(),
-          alt: z.string()
-        })).optional(),
-        seo: z.object({
-          title: z.string().optional(),
-          description: z.string().optional()
-        }).optional()
-      })
-    }), -->

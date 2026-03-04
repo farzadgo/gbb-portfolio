@@ -10,14 +10,14 @@
     </div>
 
     <!-- Desktop: Three columns -->
-    <div class="hidden lg:flex fixed top-12 bottom-0 left-0 right-0">
+    <div class="hidden lg:flex fixed top-0 bottom-0 left-0 right-0">
       <!-- Left -->
-      <aside class="w-[250px] overflow-y-auto">
+      <aside class="w-[260px] overflow-y-auto">
         <slot name="list" />
       </aside>
 
       <!-- Middle -->
-      <div class="w-[calc(100%-250px-30%)] overflow-y-auto">
+      <div class="w-[calc(100%-260px-30%)] overflow-y-auto">
         <slot name="gallery" />
       </div>
 
@@ -29,21 +29,14 @@
   </div>
 </template>
 
-<!-- <style scoped>
-/* Custom scrollbar styling for all columns */
+<style scoped>
 aside::-webkit-scrollbar,
 div::-webkit-scrollbar {
-  width: 8px;
+  display: none;
 }
 
-aside::-webkit-scrollbar-track,
-div::-webkit-scrollbar-track {
-  background: transparent;
+aside,
+div {
+  scrollbar-width: none;
 }
-
-aside::-webkit-scrollbar-thumb,
-div::-webkit-scrollbar-thumb {
-  background: rgb(203 213 225 / 0.5);
-  border-radius: 4px;
-}
-</style> -->
+</style>
