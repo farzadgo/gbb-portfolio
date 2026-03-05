@@ -25,7 +25,7 @@ const { data: works } = await useAsyncData('all-works', () =>
           class="w-full h-full object-cover"
         />
       </div>
-      <div class="p-6 float-end">
+      <div class="py-6 float-end">
         <h3 class="text-xl font-semibold mb-2">
           {{ work.title }}
         </h3>

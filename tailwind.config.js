@@ -1,3 +1,5 @@
+import typography from '@tailwindcss/typography'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -36,7 +38,7 @@ export default {
             maxWidth: 'none',
             color: '#374151',
             a: {
-              color: '#111827',
+              'color': '#111827',
               '&:hover': {
                 color: '#4b5563'
               }
@@ -47,6 +49,6 @@ export default {
     }
   },
   plugins: [
-    require('@tailwindcss/typography')
+    typography
   ]
 }

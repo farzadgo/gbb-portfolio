@@ -41,6 +41,5 @@ useSeoMeta({
         </NuxtLink>
       </div>
     </main>
-
   </div>
 </template>

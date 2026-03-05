@@ -27,17 +27,13 @@ useSeoMeta({
 <template>
   <div
     v-if="page"
-    class="py-16 px-8"
+    class="py-20 px-6 lg:max-w-[700px] mx-auto ml-auto"
   >
-    <div class="flex flex-col md:flex-row items-center gap-8 mb-12">
-      <div class="flex-1 text-center md:text-left">
-        <h1 class="text-4xl font-bold mb-2">
-          {{ global.artistName }}
-        </h1>
-      </div>
-    </div>
+    <h1 class="text-3xl font-bold mb-2">
+      {{ global.artistName }}
+    </h1>
 
-    <div class="prose max-w-none mb-12 text-xl">
+    <div class="prose max-w-none mb-12 text-lg">
       <ContentRenderer :value="page" />
     </div>
 
@@ -46,10 +42,10 @@ useSeoMeta({
         Contact
       </h2>
       <p class="text-lg">
-        For inquiries, collaborations, or just to say hello, feel free to reach out via email at
+        For inquiries and collaborations, feel free to reach out via email at
         <a
           href="mailto:{{ global.artistEmail }}"
-          class="text-blue-600 hover:underline"
+          class="font-semibold hover:italic"
         >
           {{ global.email }}
         </a>
@@ -59,17 +55,19 @@ useSeoMeta({
         <li v-if="global.instagram">
           <a
             :href="`https://instagram.com/${global.instagram}`"
-            target="_blank" rel="noopener noreferrer"
-            class="text-blue-600 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:italic"
           >
             Instagram
           </a>
         </li>
-        <li v-if="global.soundcloud">
+        <li v-if="global.soundCloud">
           <a
-            :href="`https://soundcloud.com/${global.soundcloud}`"
-            target="_blank" rel="noopener noreferrer"
-            class="text-blue-600 hover:underline"
+            :href="`https://soundcloud.com/${global.soundCloud}`"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:italic"
           >
             SoundCloud
           </a>
